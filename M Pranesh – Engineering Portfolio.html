@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>M Pranesh | Embedded Systems, EV and IoT Engineering Portfolio</title>
+<meta name="claude:search" content="Personal portfolio of M Pranesh, a first-year Electrical and Electronics Engineering student. Dark futuristic site with an animated circuit background, skills, five engineering projects with detail pages, a learning timeline, an innovation lab and a contact form. Similar to a developer or maker portfolio.">
+<meta name="description" content="M Pranesh is an aspiring engineer building Embedded Systems, Electric Vehicle, IoT and automation projects.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#080D1B;--bg2:#10182A;--blue:#00C8FF;--purple:#8B5CF6;--text:#FFFFFF;--mute:#AAB4C5;--line:rgba(0,200,255,.18);color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth;scroll-padding-top:calc(76px + env(safe-area-inset-top,0px));height:100%}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 Inter,system-ui,sans-serif;overflow-x:hidden}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.15;margin:0}
+a{color:inherit}
+#bg{position:fixed;inset:0;z-index:0;pointer-events:none}
+main,footer{position:relative;z-index:1}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+section{padding:96px 0}
+section h2{font-size:clamp(28px,4.4vw,44px);margin-bottom:14px;max-width:18ch}
+.lead{color:var(--mute);max-width:62ch}
+.glass{background:rgba(16,24,42,.62);border:1px solid var(--line);border-radius:14px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.grad{background:linear-gradient(90deg,var(--blue),var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent}
+/* nav */
+header{position:fixed;top:0;left:0;right:0;z-index:20;padding-top:env(safe-area-inset-top,0px);background:rgba(8,13,27,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font:700 19px "Space Grotesk";text-decoration:none;letter-spacing:.02em}
+.logo b{color:var(--blue)}
+.links{display:flex;gap:26px;list-style:none;margin:0;padding:0}
+.links a{text-decoration:none;color:var(--mute);font-size:14px;transition:color .2s}
+.links a:hover,.links a.on{color:var(--blue)}
+.burger{display:none;background:none;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:8px 12px;font:inherit;cursor:pointer}
+/* buttons */
+.btn{display:inline-block;padding:13px 24px;border-radius:10px;font:500 15px Inter;text-decoration:none;border:1px solid var(--blue);cursor:pointer;transition:box-shadow .25s,transform .25s}
+.btn.p{background:linear-gradient(90deg,var(--blue),var(--purple));border-color:transparent;color:#041022;font-weight:500}
+.btn.s{background:transparent;color:var(--text)}
+.btn:hover{box-shadow:0 0 26px rgba(0,200,255,.4);transform:translateY(-2px)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+/* hero */
+#home{min-height:100vh;display:flex;align-items:center;padding-top:110px}
+.roles{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;padding:0;list-style:none}
+.roles li{font-size:13px;color:var(--blue);border:1px solid var(--line);border-radius:99px;padding:4px 12px;background:rgba(0,200,255,.06)}
+#home h1{font-size:clamp(36px,6.4vw,72px);max-width:15ch;margin-bottom:22px}
+#home p{max-width:60ch;color:var(--mute);font-size:18px}
+.cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
+/* about */
+.about{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:start}
+.about p{color:var(--mute)}
+.traits{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.trait{padding:18px;font-family:"Space Grotesk";font-weight:500}
+.trait small{display:block;font:400 13px Inter;color:var(--mute);margin-top:4px}
+/* skills */
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));margin-top:36px}
+.card{padding:24px}
+.card h3{font-size:19px;margin-bottom:14px;color:var(--blue)}
+.sk{margin:12px 0}
+.sk div{display:flex;justify-content:space-between;font-size:14px;margin-bottom:5px}
+.sk em{font-style:normal;color:var(--mute);font-size:12px}
+.seg{display:flex;gap:4px}
+.seg i{flex:1;height:5px;border-radius:3px;background:rgba(255,255,255,.1);transition:background .5s,box-shadow .5s}
+.seg i.f{background:linear-gradient(90deg,var(--blue),var(--purple));box-shadow:0 0 8px rgba(0,200,255,.5)}
+/* projects */
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 6px}
+.chip{background:transparent;border:1px solid var(--line);color:var(--mute);border-radius:99px;padding:7px 16px;font:inherit;font-size:14px;cursor:pointer}
+.chip.on{background:rgba(0,200,255,.14);color:var(--blue);border-color:var(--blue)}
+.proj{display:block;text-decoration:none;overflow:hidden;transition:transform .3s,border-color .3s,box-shadow .3s}
+.proj:hover{transform:translateY(-6px);border-color:var(--blue);box-shadow:0 12px 40px rgba(0,200,255,.15)}
+.proj svg{display:block;width:100%;height:auto;background:var(--bg2)}
+.proj .in{padding:20px}
+.proj h3{font-size:18px;margin:8px 0}
+.proj p{color:var(--mute);font-size:14px;margin:0 0 12px}
+.badge{font-size:12px;padding:3px 10px;border-radius:99px;border:1px solid var(--purple);color:#C4B0FF}
+.badge.dev{border-color:var(--blue);color:var(--blue)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:0;list-style:none}
+.tags li{font-size:12px;color:var(--mute);background:rgba(255,255,255,.06);border-radius:6px;padding:2px 8px}
+/* detail */
+#detail{display:none;padding-top:120px;min-height:100vh}
+body.view-d #detail{display:block}
+body.view-d #site{display:none}
+.back{display:inline-block;margin-bottom:26px;color:var(--blue);text-decoration:none}
+#detail h1{font-size:clamp(30px,5vw,52px);margin:12px 0 18px;max-width:20ch}
+#detail .hero{border-radius:14px;overflow:hidden;border:1px solid var(--line);margin:26px 0}
+#detail .hero svg{display:block;width:100%;height:auto}
+.dgrid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.dgrid h3{font-size:18px;color:var(--blue);margin-bottom:10px}
+.dgrid ul{margin:0;padding-left:20px;color:var(--mute)}
+.dgrid p{color:var(--mute);margin:0}
+/* journey */
+.tl{position:relative;margin-top:40px;padding-left:34px}
+.tl::before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:2px;background:linear-gradient(var(--blue),var(--purple))}
+.step{position:relative;margin-bottom:14px}
+.step::before{content:"";position:absolute;left:-33px;top:20px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--blue)}
+.step.done::before{background:var(--blue);box-shadow:0 0 10px var(--blue)}
+.step.now::before{border-color:var(--purple);box-shadow:0 0 12px var(--purple);animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 2px var(--purple)}}
+.step button{all:unset;display:flex;justify-content:space-between;gap:12px;width:100%;box-sizing:border-box;padding:16px 20px;cursor:pointer;font-family:"Space Grotesk";font-weight:500}
+.step button:focus-visible{outline:2px solid var(--blue)}
+.step button span{color:var(--mute);font:400 13px Inter;white-space:nowrap}
+.step .more{display:none;padding:0 20px 16px;color:var(--mute);font-size:15px}
+.step.open .more{display:block}
+/* lab */
+.lab{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
+.lab svg{width:100%;height:auto}
+.ideas{display:grid;gap:12px;margin-top:22px}
+.idea{padding:16px 18px}
+.idea h3{font-size:16px;display:flex;justify-content:space-between;gap:10px}
+.idea h3 span{font:400 12px Inter;color:var(--purple)}
+.idea p{margin:4px 0 0;color:var(--mute);font-size:14px}
+.spin{transform-origin:200px 160px;animation:spin 22s linear infinite}
+.spin2{transform-origin:200px 160px;animation:spin 14s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.blink{animation:pulse 2.4s infinite}
+/* vision + contact */
+.vision{padding:44px;text-align:left}
+.vision p{color:var(--mute);max-width:64ch}
+.cgrid{display:grid;grid-template-columns:1fr 1.2fr;gap:36px}
+.clinks{list-style:none;padding:0;margin:22px 0 0}
+.clinks li{padding:12px 0;border-bottom:1px solid var(--line);color:var(--mute)}
+.clinks b{display:block;color:var(--text);font-weight:500}
+form{padding:26px;display:grid;gap:14px}
+label{font-size:14px;color:var(--mute);display:grid;gap:6px}
+input,textarea{background:rgba(8,13,27,.8);border:1px solid var(--line);border-radius:8px;padding:12px;color:var(--text);font:inherit}
+input:focus,textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,200,255,.15)}
+.err{color:#FF8FA3;font-size:13px;min-height:1em}
+#status{font-size:14px;color:var(--blue)}
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--mute);font-size:14px;background:rgba(8,13,27,.8)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+#top{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:15;width:44px;height:44px;border-radius:50%;border:1px solid var(--blue);background:rgba(16,24,42,.9);color:var(--blue);font-size:18px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s}
+#top.show{opacity:1;pointer-events:auto}
+.rv{opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}
+.rv.in{opacity:1;transform:none}
+@media(max-width:860px){
+ .burger{display:block}
+ .links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:var(--bg2);border-bottom:1px solid var(--line)}
+ .links.open{display:flex}
+ .links a{display:block;padding:14px 22px}
+ .about,.lab,.cgrid{grid-template-columns:1fr}
+ section{padding:70px 0}
+ .vision{padding:26px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<canvas id="bg" aria-hidden="true"></canvas>
+<header><div class="wrap"><nav>
+ <a class="logo" href="#home">M<b>.</b>PRANESH</a>
+ <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">Menu</button>
+ <ul class="links" id="links">
+  <li><a href="#home">Home</a></li><li><a href="#about">About</a></li><li><a href="#skills">Skills</a></li><li><a href="#projects">Projects</a></li><li><a href="#lab">Innovation Lab</a></li><li><a href="#journey">Journey</a></li><li><a href="#contact">Contact</a></li>
+ </ul></nav></div></header>
+
+<main>
+<div id="site">
+<section id="home"><div class="wrap">
+ <ul class="roles"><li>EEE Student</li><li>Embedded Systems</li><li>EV Innovator</li><li>IoT and Automation</li></ul>
+ <h1>Engineering Intelligent Solutions for a <span class="grad">Smarter Tomorrow.</span></h1>
+ <p>I’m M Pranesh, an aspiring engineer passionate about Embedded Systems, Electric Vehicles, IoT, and Software Development. I enjoy transforming innovative ideas into practical engineering solutions by combining electronics, programming, and intelligent technologies.</p>
+ <div class="cta"><a class="btn p" href="#projects">Explore My Projects</a><a class="btn s" href="#contact">Let’s Connect</a></div>
+</div></section>
+
+<section id="about"><div class="wrap rv">
+ <h2>Beyond Engineering, Into Innovation.</h2>
+ <div class="about"><div>
+  <p>I’m M Pranesh, currently pursuing my first year of Electrical and Electronics Engineering at KPR Institute of Engineering and Technology.</p>
+  <p>My passion lies in Embedded Systems, electronics, and intelligent automation. I am interested in understanding how hardware and software work together to solve real-world challenges.</p>
+  <p>I enjoy experimenting with new technologies, developing prototypes, learning programming, and converting creative ideas into working engineering projects.</p>
+  <p>My long-term ambition is to become an innovative engineer capable of designing intelligent products from hardware development to firmware and software integration.</p>
+ </div><div class="traits" id="traits"></div></div>
+</div></section>
+
+<section id="skills"><div class="wrap rv">
+ <h2>Technical skills, honestly labelled.</h2>
+ <p class="lead">I’m early in my engineering journey. Each skill shows where I really am: Exploring, Learning or Beginner.</p>
+ <div class="grid" id="skillGrid"></div>
+</div></section>
+
+<section id="projects"><div class="wrap rv">
+ <h2>Featured engineering projects.</h2>
+ <p class="lead">Open any project for the problem, solution, working principle, hardware and future improvements.</p>
+ <div class="filters" id="filters" role="group" aria-label="Filter projects"></div>
+ <div class="grid" id="projGrid"></div>
+</div></section>
+
+<section id="lab"><div class="wrap rv">
+ <h2>My Innovation Lab</h2>
+ <div class="lab"><div>
+  <p class="lead">Experiments, upcoming projects and concepts I’m exploring. Nothing here is finished, and that’s the point.</p>
+  <div class="ideas" id="ideas"></div>
+ </div>
+ <svg viewBox="0 0 400 320" role="img" aria-label="Animated laboratory chip with orbiting nodes">
+  <defs><linearGradient id="lg" x1="0" x2="1"><stop offset="0" stop-color="#00C8FF"/><stop offset="1" stop-color="#8B5CF6"/></linearGradient></defs>
+  <g fill="none" stroke="#00C8FF" stroke-opacity=".35"><circle cx="200" cy="160" r="70"/><circle cx="200" cy="160" r="110" stroke-dasharray="4 8"/><circle cx="200" cy="160" r="145" stroke="#8B5CF6" stroke-dasharray="2 10"/></g>
+  <g class="spin"><circle cx="270" cy="160" r="7" fill="#00C8FF"/><circle cx="130" cy="160" r="5" fill="#8B5CF6"/></g>
+  <g class="spin2"><circle cx="200" cy="50" r="6" fill="#8B5CF6"/><circle cx="200" cy="270" r="6" fill="#00C8FF"/><circle cx="345" cy="160" r="4" fill="#fff"/></g>
+  <g stroke="url(#lg)" stroke-width="2" fill="none"><path d="M165 125H110V90M165 160H100M165 195H110V230M235 125H290V90M235 160H300M235 195H290V230"/></g>
+  <rect x="165" y="125" width="70" height="70" rx="10" fill="#10182A" stroke="url(#lg)" stroke-width="2"/>
+  <text x="200" y="166" text-anchor="middle" font-family="Space Grotesk" font-size="14" fill="#00C8FF">ESP32</text>
+  <circle class="blink" cx="215" cy="140" r="3" fill="#00C8FF"/>
+ </svg></div>
+</div></section>
+
+<section id="journey"><div class="wrap rv">
+ <h2>Learning Today. Engineering Tomorrow.</h2>
+ <p class="lead">Select a step to read more. To add a step, edit the JOURNEY list in the script.</p>
+ <div class="tl" id="tl"></div>
+</div></section>
+
+<section><div class="wrap rv"><div class="glass vision">
+ <h2>Building Technology That Makes a Difference.</h2>
+ <p>My vision is to become an engineer who bridges the gap between electronics, embedded intelligence, and software innovation.</p>
+ <p>I want to develop intelligent products that solve real-world problems, contribute to sustainable technologies, and explore new possibilities in Electric Vehicles, automation, and IoT.</p>
+</div></div></section>
+
+<section id="contact"><div class="wrap rv">
+ <div class="cgrid"><div>
+  <h2>Have an Idea? Let’s Build Something.</h2>
+  <p class="lead">I’m always interested in learning, collaborating, experimenting, and exploring innovative engineering ideas.</p>
+  <ul class="clinks" id="clinks"></ul>
+ </div>
+ <form class="glass" id="form" novalidate>
+  <label>Name<input name="name" autocomplete="name"><span class="err"></span></label>
+  <label>Email<input name="email" type="email" autocomplete="email"><span class="err"></span></label>
+  <label>Subject<input name="subject"><span class="err"></span></label>
+  <label>Message<textarea name="message" rows="5"></textarea><span class="err"></span></label>
+  <button class="btn p" type="submit">Send Message</button>
+  <div id="status" role="status"></div>
+ </form></div>
+</div></section>
+</div>
+
+<section id="detail"><div class="wrap" id="dbody"></div></section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 M Pranesh. All rights reserved.</span><span>EEE, KPR Institute of Engineering and Technology</span></div></footer>
+<button id="top" aria-label="Back to top">↑</button>
+
+<script>
+/* ===== EDIT HERE: content lives in these lists ===== */
+const CONFIG={email:"",links:{Email:"",LinkedIn:"",GitHub:"",Instagram:""}}; // add real values; empty ones show "Coming soon"
+const TRAITS=[["Engineering mindset","Understand the system first"],["Hands-on learning","Build it, break it, fix it"],["Problem-solving","Start from a real need"],["Innovation","Combine hardware and software"],["Continuous learning","Every project teaches something"]];
+const SKILLS={Programming:[["C Programming",2],["Python",1]],"Embedded Systems":[["ESP32",2],["Arduino",2],["Microcontrollers",2],["Sensor Interfacing",2],["Embedded Programming",2]],Electronics:[["Circuit Design",2],["Hardware Prototyping",2],["Electronic Components",2],["Power Electronics",1]],"Emerging Technologies":[["Electric Vehicles",1],["IoT",2],["Smart Monitoring Systems",2],["Automation",2]],"Web Development":[["Website Design",2],["Frontend Development",1]]};
+const LV=["Exploring","Learning","Beginner"]; // index = level-1
+const PROJECTS=[
+{id:"solar-street-light",cat:"Energy",status:"Prototype concept",title:"Smart Adaptive Solar Street Light",
+ desc:"A solar-powered street light that saves energy by adjusting brightness automatically.",
+ problem:"Street lights often stay at full brightness all night, even when nobody is nearby, which wastes energy.",
+ solution:"Use a solar panel and battery, sense day and night with an LDR, and raise LED brightness only when a PIR sensor detects movement.",
+ principle:["Solar panel charges the battery.","LDR detects day and night.","During daytime, the LED remains OFF.","At night, the LED operates at low brightness.","PIR sensor detects human movement.","LED brightness increases when movement is detected.","Brightness returns to low mode when movement is no longer detected."],
+ hw:["ESP32","Solar panel","Battery","LDR","PIR sensor","MOSFET","LED"],sw:["Embedded C","PWM brightness control"],tags:["ESP32","Solar Panel","Battery","LDR","PIR Sensor","MOSFET","PWM"],
+ future:["Battery level monitoring","Remote status reporting over IoT","Weather-aware dimming"],icon:"sun"},
+{id:"transformer-monitor",cat:"IoT",status:"Concept",title:"Smart Transformer Health Monitoring System",
+ desc:"A monitoring concept to observe transformer operating conditions and flag abnormal ones.",
+ problem:"Transformer faults can develop unnoticed without regular observation of operating conditions.",
+ solution:"Collect sensor readings continuously with a microcontroller and show them on a potential IoT dashboard so abnormal conditions can be spotted early.",
+ principle:["Sensors measure operating conditions such as temperature.","The microcontroller collects readings in real time.","Electrical parameters are monitored where implemented.","Data can be sent to an IoT dashboard.","Abnormal readings can be identified from the data."],
+ hw:["Microcontroller","Temperature sensor","Electrical parameter sensors (where implemented)"],sw:["Embedded programming","IoT dashboard (potential)"],tags:["Embedded Systems","Sensors","Microcontroller","IoT"],
+ future:["Build the IoT dashboard","Add alert thresholds","Log data for trend analysis"],icon:"bolt"},
+{id:"grain-monitor",cat:"IoT",status:"Project",title:"Smart Grain Monitoring System",
+ desc:"An agricultural project that observes grain storage conditions.",
+ problem:"Poor storage conditions can spoil stored grain, and they are hard to watch manually.",
+ solution:"Measure temperature, humidity and soil moisture level with sensors and make the readings available to support better storage management.",
+ principle:["Sensors read temperature, humidity and soil moisture level.","The ESP32 or microcontroller processes the readings.","Readings help monitor storage and environmental conditions.","IoT connectivity can share data remotely."],
+ hw:["ESP32 / microcontroller","Temperature sensor","Humidity sensor","Soil moisture sensor"],sw:["Embedded C","IoT"],tags:["ESP32","Sensors","Embedded C","IoT"],
+ future:["Remote dashboard","Alerts when conditions drift","Data history"],icon:"leaf"},
+{id:"electric-cycle",cat:"EV",status:"Project",title:"Conventional Cycle to Electric Cycle Conversion",
+ desc:"Exploring how a regular bicycle can become an electrically assisted one.",
+ problem:"Pedalling is tiring over longer or hilly routes, and a conventional cycle gives no assistance.",
+ solution:"Add a battery-powered motor and electronic control to a conventional cycle to provide electric assistance in an energy-efficient way.",
+ principle:["Battery supplies electrical energy.","Electronic control regulates power to the motor.","Motor integrated with the cycle provides propulsion assistance."],
+ hw:["Motor","Battery","Electronic controller","Cycle frame"],sw:["Control logic"],tags:["Electric Propulsion","Battery","Motor","Control"],
+ future:["Refine motor mounting","Improve energy efficiency","Add battery monitoring"],icon:"cycle"},
+{id:"electric-bike",cat:"EV",status:"In development",title:"Conventional Bike to Electric Bike Conversion",
+ desc:"An ongoing project exploring conversion of a motorcycle into an electric vehicle.",
+ problem:"Combustion motorcycles depend on fuel, and converting one is a way to explore cleaner transportation.",
+ solution:"Explore EV motor integration, battery concepts, a motor controller and the electrical system as a whole, with attention to energy management. This is an ongoing project, not a finished product.",
+ principle:["Battery system supplies the motor.","Motor controller regulates motor power.","Electrical system ties the parts together.","Energy management guides how power is used."],
+ hw:["EV motor","Battery system","Motor controller","Wiring and electrical system"],sw:["Energy management concepts"],tags:["EV Motor","Battery","Motor Controller","Energy Management"],
+ future:["Finalise motor and controller selection","Design battery layout","Integrate and test the electrical system"],icon:"bike"}];
+const JOURNEY=[["Electrical and Electronics Engineering foundations","done","Core concepts in circuits, electricity and electronics from my first year at KPR."],["Learning C Programming","done","The base language for embedded work."],["Exploring Python","now","Scripting and quick experiments."],["Learning Embedded Systems","now","How firmware controls hardware."],["Working with ESP32 and sensors","now","Reading sensors and driving outputs."],["Exploring IoT applications","next","Sending data from devices to dashboards."],["Developing electric vehicle concepts","now","Motors, batteries and controllers."],["Learning website development","now","Building this site is part of it."]];
+const IDEAS=[["Future project ideas","Idea","Smarter automation built on ESP32."],["Hardware experiments","Exploring","Testing sensors and drivers on the bench."],["Electronics prototypes","Exploring","Small circuits on breadboard before PCB."],["EV innovations","Exploring","Motor, battery and controller concepts."],["IoT concepts","Idea","Connected monitoring for energy and agriculture."],["Research interests","Reading","Embedded intelligence and sustainable technology."]];
+
+/* ===== helpers ===== */
+const $=(s,r=document)=>r.querySelector(s),el=(h)=>{const t=document.createElement("template");t.innerHTML=h.trim();return t.content.firstChild};
+const icons={sun:'<circle cx="200" cy="120" r="34" fill="none" stroke="#00C8FF" stroke-width="3"/><path d="M200 66v-18M200 192v18M146 120h-18M272 120h18M162 82l-12-12M238 158l12 12M238 82l12-12M162 158l-12 12" stroke="#8B5CF6" stroke-width="3"/><path d="M120 250h160" stroke="#00C8FF" stroke-width="3"/>',
+bolt:'<path d="M215 50l-60 90h40l-15 70 70-96h-42z" fill="none" stroke="#00C8FF" stroke-width="3"/><circle cx="110" cy="130" r="26" fill="none" stroke="#8B5CF6" stroke-width="3"/><circle cx="290" cy="130" r="26" fill="none" stroke="#8B5CF6" stroke-width="3"/>',
+leaf:'<path d="M130 190c0-70 50-110 140-110 0 80-40 130-110 130" fill="none" stroke="#00C8FF" stroke-width="3"/><path d="M135 205c40-40 70-70 110-100" stroke="#8B5CF6" stroke-width="3" fill="none"/>',
+cycle:'<circle cx="130" cy="170" r="42" fill="none" stroke="#00C8FF" stroke-width="3"/><circle cx="270" cy="170" r="42" fill="none" stroke="#00C8FF" stroke-width="3"/><path d="M130 170l50-60h60l30 60M180 110l40 60h-90M240 110l-6-24h22" fill="none" stroke="#8B5CF6" stroke-width="3"/>',
+bike:'<circle cx="115" cy="180" r="40" fill="none" stroke="#00C8FF" stroke-width="3"/><circle cx="285" cy="180" r="40" fill="none" stroke="#00C8FF" stroke-width="3"/><path d="M115 180l60-50h70l40 50M175 130l-25-30h-30M245 130l-10-30h30" fill="none" stroke="#8B5CF6" stroke-width="3"/><rect x="170" y="140" width="64" height="26" rx="5" fill="rgba(0,200,255,.15)" stroke="#00C8FF" stroke-width="2"/>'};
+const art=(k)=>`<svg viewBox="0 0 400 260" role="img" aria-label="Technical illustration"><defs><pattern id="p${k}" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="rgba(0,200,255,.08)"/></pattern></defs><rect width="400" height="260" fill="url(#p${k})"/>${icons[k]}</svg>`;
+const li=(a)=>a.map(x=>`<li>${x}</li>`).join("");
+
+/* ===== render ===== */
+$("#traits").innerHTML=TRAITS.map(t=>`<div class="glass trait">${t[0]}<small>${t[1]}</small></div>`).join("");
+$("#skillGrid").innerHTML=Object.entries(SKILLS).map(([g,a])=>`<div class="glass card"><h3>${g}</h3>${a.map(([n,l])=>`<div class="sk"><div>${n}<em>${LV[l-1]}</em></div><div class="seg" data-l="${l}"><i></i><i></i><i></i></div></div>`).join("")}</div>`).join("");
+const cats=["All",...new Set(PROJECTS.map(p=>p.cat))];
+$("#filters").innerHTML=cats.map((c,i)=>`<button class="chip${i?"":" on"}" data-c="${c}" aria-pressed="${!i}">${c}</button>`).join("");
+function drawProjects(c){$("#projGrid").innerHTML=PROJECTS.filter(p=>c=="All"||p.cat==c).map(p=>`<a class="glass proj" href="#project-${p.id}">${art(p.icon)}<div class="in"><span class="badge ${/develop/i.test(p.status)?"dev":""}">${p.status}</span><h3>${p.title}</h3><p>${p.desc}</p><ul class="tags">${li(p.tags)}</ul></div></a>`).join("")}
+drawProjects("All");
+$("#filters").onclick=e=>{const b=e.target.closest(".chip");if(!b)return;document.querySelectorAll(".chip").forEach(x=>{x.classList.toggle("on",x==b);x.setAttribute("aria-pressed",x==b)});drawProjects(b.dataset.c)};
+$("#ideas").innerHTML=IDEAS.map(i=>`<div class="glass idea"><h3>${i[0]}<span>${i[1]}</span></h3><p>${i[2]}</p></div>`).join("");
+const LBL={done:"Completed",now:"In progress",next:"Up next"};
+$("#tl").innerHTML=JOURNEY.map((j,i)=>`<div class="step ${j[1]}"><div class="glass"><button aria-expanded="false">${j[0]}<span>${LBL[j[1]]}</span></button><div class="more">${j[2]}</div></div></div>`).join("");
+$("#tl").onclick=e=>{const b=e.target.closest("button");if(!b)return;const s=b.closest(".step");s.classList.toggle("open");b.setAttribute("aria-expanded",s.classList.contains("open"))};
+$("#clinks").innerHTML=Object.entries(CONFIG.links).map(([k,v])=>`<li><b>${k}</b>${v?`<a href="${v}" target="_blank" rel="noopener">${v}</a>`:"Coming soon"}</li>`).join("");
+
+/* ===== views: #project-<id> opens a detail page; other hashes scroll ===== */
+function route(){const h=location.hash.slice(1);const p=PROJECTS.find(x=>"project-"+x.id==h);
+ if(p){document.body.classList.add("view-d");document.title=p.title+" | M Pranesh";
+  $("#dbody").innerHTML=`<a class="back" href="#projects">← Back to projects</a><span class="badge ${/develop/i.test(p.status)?"dev":""}">${p.status}</span><h1>${p.title}</h1><p class="lead">${p.desc}</p><div class="hero">${art(p.icon)}</div><div class="dgrid"><div class="glass card"><h3>Problem statement</h3><p>${p.problem}</p></div><div class="glass card"><h3>Proposed solution</h3><p>${p.solution}</p></div><div class="glass card"><h3>Working principle</h3><ul>${li(p.principle)}</ul></div><div class="glass card"><h3>Hardware components</h3><ul>${li(p.hw)}</ul></div><div class="glass card"><h3>Software and technologies</h3><ul>${li(p.sw)}</ul></div><div class="glass card"><h3>Future improvements</h3><ul>${li(p.future)}</ul></div></div>`;scrollTo(0,0)}
+ else{if(document.body.classList.contains("view-d")){document.body.classList.remove("view-d");document.title="M Pranesh | Embedded Systems, EV and IoT Engineering Portfolio";const t=h&&document.getElementById(h);setTimeout(()=>t&&t.scrollIntoView(),30)}}
+ $("#links").classList.remove("open");$("#burger").setAttribute("aria-expanded","false")}
+addEventListener("hashchange",route);route();
+$("#burger").onclick=()=>{const o=$("#links").classList.toggle("open");$("#burger").setAttribute("aria-expanded",o)};
+
+/* ===== scroll effects ===== */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");e.target.querySelectorAll(".seg").forEach(s=>{[...s.children].forEach((c,i)=>setTimeout(()=>c.classList.toggle("f",i<s.dataset.l),i*160))})}}),{threshold:.15});
+document.querySelectorAll(".rv").forEach(x=>io.observe(x));
+const secs=[...document.querySelectorAll("#site section")].filter(s=>s.id);
+addEventListener("scroll",()=>{$("#top").classList.toggle("show",scrollY>600);let cur="home";secs.forEach(s=>{if(s.getBoundingClientRect().top<140)cur=s.id});document.querySelectorAll(".links a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")=="#"+cur))},{passive:true});
+$("#top").onclick=()=>{location.hash.startsWith("#project")?location.hash="projects":scrollTo({top:0,behavior:"smooth"})};
+
+/* ===== contact form ===== */
+$("#form").onsubmit=e=>{e.preventDefault();const f=e.target,v=n=>f[n].value.trim();let ok=true;
+ const rule={name:v=>v.length>1||"Enter your name.",email:v=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)||"Enter a valid email address.",subject:v=>v.length>2||"Enter a subject.",message:v=>v.length>9||"Write at least 10 characters."};
+ for(const n in rule){const r=rule[n](v(n));f[n].parentNode.querySelector(".err").textContent=r===true?"":r;if(r!==true)ok=false}
+ if(!ok){$("#status").textContent="";return}
+ if(CONFIG.email){location.href=`mailto:${CONFIG.email}?subject=${encodeURIComponent(v("subject"))}&body=${encodeURIComponent(v("message")+"\n\nFrom: "+v("name")+" ("+v("email")+")")}`;$("#status").textContent="Opening your email app to send the message."}
+ else $("#status").textContent="Form checked. Sending is off until an email address is added to CONFIG in the page script."};
+
+/* ===== circuit background ===== */
+(()=>{const c=$("#bg"),x=c.getContext("2d");let w,h,P=[],N=[];const rm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+ function size(){w=c.width=innerWidth;h=c.height=innerHeight;N=[];const g=90;for(let i=0;i<w/g+1;i++)for(let j=0;j<h/g+1;j++)if(Math.random()<.22)N.push([i*g,j*g]);P=Array.from({length:Math.min(50,w/25|0)},()=>({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35}))}
+ function draw(t){x.clearRect(0,0,w,h);x.strokeStyle="rgba(0,200,255,.05)";x.lineWidth=1;for(let i=0;i<w;i+=90){x.beginPath();x.moveTo(i,0);x.lineTo(i,h);x.stroke()}for(let j=0;j<h;j+=90){x.beginPath();x.moveTo(0,j);x.lineTo(w,j);x.stroke()}
+  x.strokeStyle="rgba(139,92,246,.22)";N.forEach((n,i)=>{const m=N[(i*7+3)%N.length];x.beginPath();x.moveTo(n[0],n[1]);x.lineTo(m[0],n[1]);x.lineTo(m[0],m[1]);x.stroke()});
+  N.forEach((n,i)=>{const a=.35+.35*Math.sin(t/900+i);x.fillStyle=`rgba(0,200,255,${a})`;x.shadowColor="#00C8FF";x.shadowBlur=8;x.beginPath();x.arc(n[0],n[1],2.4,0,7);x.fill()});x.shadowBlur=0;
+  x.fillStyle="rgba(170,180,197,.55)";P.forEach(p=>{p.x=(p.x+p.vx+w)%w;p.y=(p.y+p.vy+h)%h;x.fillRect(p.x,p.y,1.6,1.6)});
+  if(!rm)requestAnimationFrame(draw)}
+ size();addEventListener("resize",size);requestAnimationFrame(draw)})();
+</script>
+</body>
+</html>
